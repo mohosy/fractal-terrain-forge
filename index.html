@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fractal Terrain Forge</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <section class="panel">
+        <p class="eyebrow">Procedural Worldbuilding</p>
+        <h1>Fractal Terrain Forge</h1>
+        <p class="subtitle">Generate procedural continents with multi-octave noise, biome thresholds, and erosion tuning.</p>
+
+        <div class="card">
+          <h2>Terrain Controls</h2>
+          <label>Seed
+            <input id="seedInput" type="number" value="42" min="1" max="999999" />
+          </label>
+          <label>Roughness
+            <input id="roughnessInput" type="range" min="0.2" max="1.8" step="0.05" value="0.95" />
+            <span id="roughnessValue">0.95</span>
+          </label>
+          <label>Water Level
+            <input id="waterInput" type="range" min="0.2" max="0.75" step="0.01" value="0.46" />
+            <span id="waterValue">0.46</span>
+          </label>
+          <label>Erosion Passes
+            <input id="erosionInput" type="range" min="0" max="7" step="1" value="3" />
+            <span id="erosionValue">3</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>Actions</h2>
+          <div class="row">
+            <button id="generateBtn">Generate World</button>
+            <button id="randomBtn">Random Seed</button>
+          </div>
+        </div>
+
+        <div class="card stats">
+          <h2>World Stats</h2>
+          <p>Land Ratio: <strong id="landRatio">0%</strong></p>
+          <p>Mountain Ratio: <strong id="mountainRatio">0%</strong></p>
+          <p>Avg Elevation: <strong id="avgElevation">0</strong></p>
+        </div>
+      </section>
+
+      <section class="map-wrap">
+        <canvas id="map" width="980" height="620"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

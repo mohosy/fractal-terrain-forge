@@ -1,0 +1,132 @@
+:root {
+  --bg: #091016;
+  --panel: #122333;
+  --line: #31536d;
+  --text: #edf7ff;
+  --muted: #9fb9cf;
+  --accent: #65c3ff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--text);
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 80% 8%, #294463, #0b1521 44%, #060a10 100%);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 390px) 1fr;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.panel,
+.map-wrap {
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: linear-gradient(155deg, rgba(18, 35, 51, 0.98), rgba(10, 19, 29, 0.95));
+}
+
+.panel { padding: 1rem; }
+
+.eyebrow {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 0.45rem 0;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.subtitle {
+  margin: 0 0 0.9rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: rgba(8, 16, 24, 0.72);
+  padding: 0.72rem;
+  margin-bottom: 0.74rem;
+}
+
+.card h2 {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: #d0e4f6;
+}
+
+label {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0.35rem 0;
+  color: #bfd6ec;
+  font-size: 0.86rem;
+}
+
+input[type="range"],
+input[type="number"] {
+  width: 100%;
+}
+
+input[type="range"] {
+  grid-column: 1 / span 2;
+  accent-color: var(--accent);
+}
+
+input[type="number"] {
+  border-radius: 8px;
+  border: 1px solid #426482;
+  background: #0f1f30;
+  color: #f1f8ff;
+  padding: 0.45rem;
+}
+
+button {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #4a73a0;
+  color: #f4f9ff;
+  padding: 0.52rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2d5d8f, #355178);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+}
+
+.stats p {
+  margin: 0.33rem 0;
+  color: #c7dcef;
+}
+
+.map-wrap { padding: 0.85rem; }
+
+canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid #3a6288;
+  background: #050d17;
+}
+
+@media (max-width: 1060px) {
+  .layout { grid-template-columns: 1fr; }
+}
